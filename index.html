@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blue Sky Lawn &amp; Landscape | Springfield, Missouri</title>
-<meta name="description" content="Family owned and operated, full-service lawn and grounds maintenance for homes and commercial properties in Springfield, Missouri and surrounding communities.">
+<meta name="description" content="Family owned and operated, full-service landscape installation and grounds care for homes and commercial properties in Springfield, Missouri and surrounding communities.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:title" content="Blue Sky Lawn &amp; Landscape | Springfield, Missouri">
-<meta property="og:description" content="Family owned and operated, full-service lawn and grounds maintenance for homes and commercial properties in Springfield, Missouri and surrounding communities.">
+<meta property="og:description" content="Family owned and operated, full-service landscape installation and grounds care for homes and commercial properties in Springfield, Missouri and surrounding communities.">
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="images/hero-truck.webp">
-<script>document.documentElement.className += ' js';</script>
+<script>document.documentElement.className += ' js';(function(){try{var q=location.search;var force=/[?&](t=|intro=1\b)/.test(q);if(!force&&(window.matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('bslIntroPlayed')))document.documentElement.classList.add('intro-off');}catch(e){}})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Blue Sky Lawn & Landscape",
-  "description": "Family owned and operated, full-service lawn and grounds maintenance for homes and commercial properties.",
+  "description": "Family owned and operated, full-service landscape installation and grounds care for homes and commercial properties.",
   "telephone": "+1-417-567-0088",
   "areaServed": "Springfield, Missouri and surrounding communities",
   "sameAs": ["https://www.facebook.com/BlueSkyLawnCare/"],
@@ -28,7 +28,7 @@
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Lawn Maintenance"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Lawn Treatment"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Landscape Design & Install"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Hardscapes & Walkways"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Retaining Walls & Hardscapes"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tree Removal & Storm Cleanup"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Leaf Removal"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Snow Removal"}}
@@ -245,12 +245,13 @@ h3{font-size:22px;font-weight:600;letter-spacing:-0.01em;line-height:1.2}
 @media (max-width:899px){.reviews-grid{grid-template-columns:1fr}}
 
 /* steps */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.step{padding:36px 32px 40px}
-.step .n{display:block;font-size:56px;font-weight:700;letter-spacing:-0.02em;line-height:1;margin-bottom:28px}
-.step .n::after{content:"";display:block;width:36px;height:3px;background:var(--green);border-radius:2px;margin-top:20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{padding:32px 24px 36px}
+.step .n{display:block;font-size:48px;font-weight:700;letter-spacing:-0.02em;line-height:1;margin-bottom:24px}
+.step .n::after{content:"";display:block;width:36px;height:3px;background:var(--green);border-radius:2px;margin-top:16px}
 .step p{margin-top:10px;color:var(--muted);font-size:17px}
-@media (max-width:899px){.steps{grid-template-columns:1fr}}
+@media (max-width:1099px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:599px){.steps{grid-template-columns:1fr}}
 
 /* recommendation */
 .quote{max-width:960px;margin:0}
@@ -327,10 +328,74 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   .thumbs a:hover img,.btn:hover svg{transform:none;translate:none}
   .bento .card:hover{translate:none}
 }
+
+
+/* intro: leaf-blower (v5) */
+html.intro-off .intro, html.intro-done .intro{display:none!important}
+.intro{position:fixed;inset:0;z-index:200;overflow:hidden;pointer-events:auto}
+.intro-scrim{position:absolute;inset:0;background:var(--soft)}
+.intro-skip{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--white);color:var(--navy);font:600 15px/1 var(--font);letter-spacing:.01em;box-shadow:0 6px 24px rgba(3,33,65,.18);cursor:pointer}
+.intro-skip:hover{background:var(--navy);color:var(--white)}
+.intro-skip:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.intro-rig{position:absolute;left:0;top:0;width:min(42vw,380px);height:auto;overflow:visible;transform-origin:52% 92%;pointer-events:none}
+.intro-leaf{position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;transform-origin:50% 60%;overflow:visible;pointer-events:none}
+@media (max-width:767px){
+  .intro-rig{width:min(70vw,260px)}
+  .intro-leaf{width:56px;height:56px;margin:-28px 0 0 -28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro{display:none!important}
+}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
+<noscript><style>.intro{display:none!important}</style></noscript>
+<div class="intro" id="intro" role="presentation">
+  <div class="intro-scrim"></div>
+  <div id="intro-leaves"></div>
+  <svg class="intro-rig" id="intro-rig" viewBox="0 0 420 280" aria-hidden="true" focusable="false">
+    <ellipse cx="220" cy="262" rx="110" ry="9" fill="#032141" opacity=".13"/>
+    <path fill="#032141" d="M168 236 L152 236 C146 236 144 242 150 246 L176 246 C182 246 182 238 176 236 Z"/>
+    <path fill="#032141" d="M178 150 C172 188 166 216 160 236 L186 236 C192 216 200 186 206 150 Z"/>
+    <path fill="#032141" d="M236 234 L224 236 C218 238 218 246 226 248 L258 246 C266 245 266 236 258 234 Z"/>
+    <path fill="#032141" d="M196 150 C212 188 226 216 236 236 L260 234 C248 212 232 182 218 150 Z"/>
+    <path fill="#032141" d="M168 78 C176 74 214 74 230 80 C238 84 242 96 242 112 L240 154 L166 154 C156 154 154 146 156 128 L158 96 C160 84 162 78 168 78 Z"/>
+    <path fill="#032141" d="M196 76 L228 80 L226 96 L198 92 Z"/>
+    <rect x="208" y="62" width="16" height="16" rx="4" fill="#032141"/>
+    <circle cx="220" cy="50" r="18" fill="#032141"/>
+    <path fill="#032141" d="M204 46 C206 32 218 26 234 30 C242 33 244 42 242 48 L204 48 Z"/>
+    <path fill="#032141" d="M232 46 L256 50 L254 55 L228 50 Z"/>
+    <rect x="216" y="34" width="12" height="4" rx="1.2" fill="#359930"/>
+    <rect x="122" y="84" width="52" height="80" rx="16" fill="#00369E"/>
+    <rect x="122" y="118" width="52" height="10" fill="#359930"/>
+    <rect x="136" y="74" width="24" height="14" rx="5" fill="#032141"/>
+    <rect x="128" y="92" width="7" height="22" rx="3.5" fill="#FFFFFF" opacity=".2"/>
+    <path fill="#032141" d="M174 96 L198 90 L202 106 L176 114 Z"/>
+    <path fill="#032141" d="M174 130 L182 154 L168 154 L164 132 Z"/>
+    <path d="M172 140 C198 152 208 170 214 192 C222 216 258 222 312 206" fill="none" stroke="#032141" stroke-width="15" stroke-linecap="round"/>
+    <path d="M172 140 C198 152 208 170 214 192 C222 216 258 222 312 206" fill="none" stroke="#00369E" stroke-width="5.5" stroke-linecap="round"/>
+    <g transform="translate(310,206) rotate(-14)">
+      <rect x="-16" y="-13" width="24" height="26" rx="4" fill="#00369E"/>
+      <path fill="#032141" d="M6 -15 L48 -22 L54 0 L48 22 L6 15 Z"/>
+      <path fill="#359930" d="M10 -7 L26 -10 L26 10 L10 7 Z"/>
+    </g>
+    <path fill="#032141" d="M172 96 C156 118 146 140 142 162 L160 164 C164 144 172 124 188 104 Z"/>
+    <path fill="#032141" d="M226 98 C244 126 266 156 290 178 L274 190 C250 168 230 138 214 110 Z"/>
+    <g id="intro-air" fill="none" stroke="#032141" stroke-linecap="round" opacity="0">
+      <path d="M364 186 C400 178 440 172 490 166" stroke-width="2.2"/>
+      <path d="M366 204 C408 204 452 206 502 210" stroke-width="1.8"/>
+      <path d="M362 176 C402 164 448 152 506 144" stroke-width="1.5"/>
+      <path d="M368 216 C410 224 456 234 500 246" stroke-width="1.4"/>
+      <path d="M400 190 L416 187" stroke-width="2"/>
+      <path d="M400 210 L418 212" stroke-width="1.6"/>
+      <path d="M438 174 L456 169" stroke-width="1.6"/>
+      <path d="M438 222 L456 227" stroke-width="1.4"/>
+    </g>
+  </svg>
+  <button type="button" class="intro-skip" id="introSkip">Skip</button>
+</div>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -385,7 +450,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <div class="hero-copy">
       <p class="eyebrow rv">Springfield, Missouri</p>
       <h1 id="h1" class="rv">Your grounds, handled all year.</h1>
-      <p class="sub rv">Full-service lawn and grounds care for homes and commercial properties, from one family owned crew.</p>
+      <p class="sub rv">Design and install, retaining walls, and year-round care for homes and commercial properties, from one family owned crew.</p>
       <div class="btns rv">
         <a class="btn btn-blue" href="#contact">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-line" href="tel:+14175670088">Call (417) 567-0088</a>
@@ -423,7 +488,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <div class="head">
       <p class="eyebrow rv">Services</p>
       <h2 id="services-h" class="rv">Everything your grounds need.</h2>
-      <p class="lead rv">Seven services for homes and commercial properties, handled by one crew.</p>
+      <p class="lead rv">Design, install and year-round care for homes and commercial properties, handled by one crew.</p>
     </div>
     <div class="bento">
       <article class="card l rv">
@@ -445,14 +510,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.500zM12 14c0-3-2-5-6-5 0 3 2 5 6 5zM8 21h8"/></svg>
           <img src="images/service-landscape.jpg" width="800" height="600" alt="Newly planted landscape bed with mulch along a house" loading="lazy" onerror="this.style.display='none'">
         </div>
-        <div class="body"><h3><a class="svc" href="#contact" data-service="Landscape Design &amp; Install">Landscape Design &amp; Install</a></h3><p>Beds, plantings and outdoor spaces, planned and installed.</p></div>
+        <div class="body"><h3><a class="svc" href="#contact" data-service="Landscape Design &amp; Install">Landscape Design &amp; Install</a></h3><p>Landscape design and installation for homes and commercial properties, from the first plan through the finished install.</p></div>
       </article>
       <article class="card l rv">
         <div class="media g4">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="14" width="8" height="6" rx="1.5"/><rect x="13" y="14" width="8" height="6" rx="1.5"/><rect x="8" y="7" width="8" height="6" rx="1.5"/></svg>
-          <img src="images/service-hardscape.jpg" width="1200" height="800" alt="Paver walkway" loading="lazy" onerror="this.style.display='none'">
+          <img src="images/service-hardscape.jpg" width="1200" height="800" alt="Paver walkway beside a stone wall" loading="lazy" onerror="this.style.display='none'">
         </div>
-        <div class="body"><h3><a class="svc" href="#contact" data-service="Hardscapes &amp; Walkways">Hardscapes &amp; Walkways</a></h3><p>Walkways and hard surfaces that give a property clean lines.</p></div>
+        <div class="body"><h3><a class="svc" href="#contact" data-service="Retaining Walls &amp; Hardscapes">Retaining Walls &amp; Hardscapes</a></h3><p>Retaining walls, walkways and other hard surfaces, installed for homes and commercial properties.</p></div>
       </article>
       <article class="card rv">
         <div class="media g2">
@@ -483,18 +548,19 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   <div class="wrap com">
     <div>
       <p class="eyebrow rv">Commercial</p>
-      <h2 id="commercial-h" class="rv">Commercial grounds, handled.</h2>
-      <p class="lead rv">Businesses and commercial properties need grounds that are cared for in every season. One family owned crew handles the maintenance, the snow, the storm cleanup and the leaves, with one number to call.</p>
+      <h2 id="commercial-h" class="rv">Commercial grounds, start to finish.</h2>
+      <p class="lead rv">From the first plan through the finished install, and the care that follows. Landscape installation, retaining walls and hardscapes, plus year-round maintenance, snow, storm cleanup and leaves, from one family owned crew.</p>
       <p class="note rv">Builders and general contractors are welcome to call too.</p>
       <div class="rv"><a class="btn btn-blue" id="comBtn" href="#contact">Request a commercial quote</a></div>
     </div>
     <ul class="card checks rv" role="list" aria-label="Commercial services">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Landscape design and install</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Retaining walls and hardscapes</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Grounds maintenance</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Snow removal</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Lawn treatment</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Tree removal and storm cleanup</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Seasonal leaf removal</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Lawn treatment</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Landscape design and install</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Snow removal</li>
     </ul>
   </div>
 </section>
@@ -502,11 +568,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 <section class="statement center" id="about" aria-labelledby="statement-h">
   <div class="wrap">
     <h2 id="statement-h" class="rv">One crew. Every season.</h2>
-    <p class="lead rv">Mowing in the growing season, leaves in the fall, snow in the winter. One family owned crew, one number to call.</p>
+    <p class="lead rv">Mowing in the growing season, leaves in the fall, snow in the winter. Landscape install and hardscapes when a project calls for it. One family owned crew, one number to call.</p>
     <!-- OWNER TO CONFIRM: season mapping is Claude fix 16 default, not confirmed by Blue Sky. -->
     <div class="seasons">
       <div class="season rv"><h3>Spring</h3><p>Lawn maintenance, lawn treatment, landscape design and install</p></div>
-      <div class="season rv"><h3>Summer</h3><p>Lawn maintenance, lawn treatment, hardscapes and walkways</p></div>
+      <div class="season rv"><h3>Summer</h3><p>Lawn maintenance, lawn treatment, retaining walls and hardscapes</p></div>
       <div class="season rv"><h3>Fall</h3><p>Lawn maintenance, lawn treatment, leaf removal</p></div>
       <div class="season rv"><h3>Winter</h3><p>Snow removal</p></div>
     </div>
@@ -594,9 +660,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
       <h2 id="how-h" class="rv">Simple from start to finish.</h2>
     </div>
     <ol class="steps" role="list">
-      <li class="card step rv"><span class="n" aria-hidden="true">1</span><h3>Request a quote</h3><p>Call us or send the form with a few details about your property.</p></li>
-      <li class="card step rv"><span class="n" aria-hidden="true">2</span><h3>We walk the property</h3><p>We look over the property, home or commercial, and talk through what it needs.</p></li>
-      <li class="card step rv"><span class="n" aria-hidden="true">3</span><h3>We handle it</h3><p>Our crew takes care of the work, season after season.</p></li>
+      <li class="card step rv"><span class="n" aria-hidden="true">1</span><h3>Consult and design</h3><p>We walk the property, home or commercial, and talk through the design.</p></li>
+      <li class="card step rv"><span class="n" aria-hidden="true">2</span><h3>Plan and quote</h3><p>We put together a plan and a quote for the work.</p></li>
+      <li class="card step rv"><span class="n" aria-hidden="true">3</span><h3>We install it</h3><p>Our crew does the install, from the start of the project to the finish.</p></li>
+      <li class="card step rv"><span class="n" aria-hidden="true">4</span><h3>Ongoing care</h3><p>After the install, we can handle the maintenance, season after season.</p></li>
     </ol>
   </div>
 </section>
@@ -639,7 +706,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
           <option>Lawn Maintenance</option>
           <option>Lawn Treatment</option>
           <option>Landscape Design &amp; Install</option>
-          <option>Hardscapes &amp; Walkways</option>
+          <option>Retaining Walls &amp; Hardscapes</option>
           <option>Tree Removal &amp; Storm Cleanup</option>
           <option>Leaf Removal</option>
           <option>Snow Removal</option>
@@ -676,6 +743,245 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 
 <div class="preview-pill">Design preview</div>
 
+<script>
+(function(){
+  var EASE = { enter:[0.16,1,0.3,1], move:[0.76,0,0.24,1], exit:[0.7,0,0.84,0] };
+  var DURATION = 3.2;
+  var KEY = 'bslIntroPlayed';
+  var N = 36;
+  var COLORS = ['#032141','#1E5A1C','#359930','#5C6B32','#7A5A2C','#8B4A2A','#C4A35A','#4A5C3A'];
+  var LEAF_D = [
+    'M0-17l4 10 11.5-4.2-7.2 9.2 11.2 5-11.2 3.2 4.4 11.2L0 8.2-12.7 17.2l4.4-11.2-11.2-3.2 11.2-5-7.2-9.2L-4-7z',
+    'M0-19C8-12 12-2 9 9L0 20-9 9C-12-2-8-12 0-19z',
+    'M0-17C5-10 6.5-2 5 8L0 18-5 8C-6.5-2-5-10 0-17z'
+  ];
+
+  var root = document.getElementById('intro');
+  if (!root) return;
+
+  var params = new URLSearchParams(location.search);
+  var freeze = params.has('t');
+  var force = freeze || params.get('intro') === '1';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function markPlayed(){
+    if (freeze) return;
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  function hideIntro(){
+    document.documentElement.classList.add('intro-done');
+    root.setAttribute('aria-hidden','true');
+  }
+
+  if (reduce && !freeze){
+    markPlayed();
+    hideIntro();
+    return;
+  }
+  if (!force){
+    try { if (sessionStorage.getItem(KEY)){ hideIntro(); return; } } catch (e) {}
+  }
+
+  function bez(c, x){
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var x1=c[0], y1=c[1], x2=c[2], y2=c[3];
+    var t = x;
+    for (var i=0;i<8;i++){
+      var u=1-t;
+      var cx=3*u*u*t*x1 + 3*u*t*t*x2 + t*t*t;
+      var dx=3*u*u*x1 + 6*u*t*(x2-x1) + 3*t*t*(1-x2);
+      if (Math.abs(dx) < 1e-6) break;
+      t = Math.max(0, Math.min(1, t - (cx-x)/dx));
+    }
+    var u=1-t;
+    return 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t;
+  }
+  function rng32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function clamp(n,a,b){ return n<a?a:n>b?b:n; }
+  function seg(t, a, b){ return clamp((t-a)/(b-a), 0, 1); }
+
+  var scrim = root.querySelector('.intro-scrim');
+  var skip = document.getElementById('introSkip');
+  var rig = document.getElementById('intro-rig');
+  var air = document.getElementById('intro-air');
+  var host = document.getElementById('intro-leaves');
+  var W = 0, H = 0, rigW = 0, rigH = 0, leaves = [];
+  var finished = false;
+
+  function measure(){
+    W = root.clientWidth; H = root.clientHeight;
+    rigW = rig.getBoundingClientRect().width;
+    rigH = rig.getBoundingClientRect().height;
+  }
+
+  function buildLeaves(){
+    host.textContent = '';
+    leaves = [];
+    var rng = rng32(0xB1E5);
+    for (var i=0;i<N;i++){
+      var col = i % 6, row = Math.floor(i / 6);
+      var sx = ((col + 0.5)/6 + (rng()-0.5)*0.10) * W;
+      var sy = ((row + 0.5)/6 + (rng()-0.5)*0.10) * H;
+      sx = clamp(sx, W*0.04, W*0.96);
+      sy = clamp(sy, H*0.06, H*0.94);
+      var type = i % 3;
+      var el = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      el.setAttribute('class','intro-leaf');
+      el.setAttribute('viewBox','-20 -22 40 44');
+      el.setAttribute('aria-hidden','true');
+      var p = document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d', LEAF_D[type]);
+      p.setAttribute('fill', COLORS[i % COLORS.length]);
+      if (type === 0){
+        var stem = document.createElementNS('http://www.w3.org/2000/svg','path');
+        stem.setAttribute('d','M0 2v17');
+        stem.setAttribute('fill','none');
+        stem.setAttribute('stroke', COLORS[i % COLORS.length]);
+        stem.setAttribute('stroke-width','1.6');
+        stem.setAttribute('stroke-linecap','round');
+        el.appendChild(p); el.appendChild(stem);
+      } else el.appendChild(p);
+      host.appendChild(el);
+      leaves.push({
+        el: el,
+        x: sx, y: sy,
+        scale: 0.95 + rng()*1.15,
+        rot0: (rng()-0.5)*70,
+        spin: (140 + rng()*260) * (rng() < 0.5 ? -1 : 1),
+        lift: -(0.08 + rng()*0.28) * H,
+        driftY: (rng()-0.35)*0.18*H,
+        fly: 0.90 + rng()*0.40,
+        delayJ: rng()*0.08
+      });
+    }
+  }
+
+  /* Feet x, as a 0-1 fraction of the viewport, then in px. */
+  function feetX(t){
+    var x;
+    if (t < 0.18) x = -0.16;
+    else if (t < 0.85) x = -0.16 + (0.22+0.16)*bez(EASE.enter, seg(t,0.18,0.85));
+    else if (t < 2.30) x = 0.22 + (0.70-0.22)*bez(EASE.move, seg(t,0.85,2.30));
+    else x = 0.70 + (1.22-0.70)*bez(EASE.exit, seg(t,2.30,3.15));
+    return x * W;
+  }
+  function airFront(t){
+    return feetX(t) + rigW * 0.42;
+  }
+  function tWhenFront(x){
+    var lo=0, hi=DURATION;
+    for (var i=0;i<18;i++){
+      var mid=(lo+hi)/2;
+      if (airFront(mid) < x) lo=mid; else hi=mid;
+    }
+    return hi;
+  }
+  function airOpacity(t){
+    if (t < 0.40) return 0;
+    if (t < 0.62) return bez(EASE.enter, seg(t,0.40,0.62));
+    if (t < 2.25) return 1;
+    if (t < 2.70) return 1 - bez(EASE.exit, seg(t,2.25,2.70));
+    return 0;
+  }
+  function scrimOpacity(t){
+    if (t < 1.40) return 1;
+    if (t < 2.35) return 1 - bez(EASE.move, seg(t,1.40,2.35));
+    return 0;
+  }
+  function skipOpacity(t){
+    if (t < 1.90) return 1;
+    if (t < 2.45) return 1 - bez(EASE.move, seg(t,1.90,2.45));
+    return 0;
+  }
+
+  function renderAt(t){
+    t = Math.max(0, t);
+    if (!W) measure();
+    var fx = feetX(t);
+    var fy = H * 0.60;
+    var front = airFront(t);
+    rig.style.transform = 'translate3d('+(fx - rigW*0.52)+'px,'+(fy - rigH*0.92)+'px,0)';
+    var ro = (t < 1.85) ? 1 : (t < 2.45 ? 1 - bez(EASE.move, seg(t,1.85,2.45)) : 0);
+    rig.style.opacity = String(ro);
+    air.style.opacity = String(airOpacity(t) * ro);
+    var so = scrimOpacity(t);
+    scrim.style.opacity = String(so);
+    skip.style.opacity = String(skipOpacity(t));
+    skip.style.pointerEvents = skipOpacity(t) > 0.2 ? 'auto' : 'none';
+
+    for (var i=0;i<leaves.length;i++){
+      var L = leaves[i];
+      var tTrig = tWhenFront(L.x - 24) + L.delayJ;
+      var p = bez(EASE.enter, clamp((t - tTrig) / L.fly, 0, 1));
+      var x = L.x + p * (W * 1.05);
+      var y = L.y + L.lift * Math.sin(p * Math.PI) + L.driftY * p;
+      var r = L.rot0 + L.spin * p;
+      var o = p > 0.86 ? 1 - (p-0.86)/0.14 : 1;
+      if (t >= DURATION) o = 0;
+      L.el.style.opacity = String(clamp(o,0,1));
+      L.el.style.transform = 'translate3d('+x+'px,'+y+'px,0) rotate('+r+'deg) scale('+L.scale+')';
+    }
+
+    if (!freeze && t >= DURATION && !finished){
+      finished = true;
+      markPlayed();
+      hideIntro();
+    }
+    if (freeze && t >= DURATION){
+      /* end frame: overlay gone so the settled page is visible */
+      hideIntro();
+    }
+  }
+
+  window.renderAt = renderAt;
+
+  measure();
+  buildLeaves();
+  window.addEventListener('resize', function(){
+    measure();
+    buildLeaves();
+    if (freeze) renderAt(parseFloat(params.get('t')) || 0);
+  });
+
+  if (freeze){
+    var t0 = parseFloat(params.get('t'));
+    if (isNaN(t0)) t0 = 0;
+    renderAt(t0);
+    if (document.getAnimations) document.getAnimations().forEach(function(a){ a.pause(); a.currentTime = t0*1000; });
+    return;
+  }
+
+  renderAt(0);
+  var start = performance.now();
+  function frame(now){
+    if (finished) return;
+    var t = (now - start) / 1000;
+    if (t > DURATION) t = DURATION;
+    renderAt(t);
+    if (t < DURATION) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  function skipNow(){
+    if (finished) return;
+    finished = true;
+    markPlayed();
+    hideIntro();
+  }
+  skip.addEventListener('click', skipNow);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !document.documentElement.classList.contains('intro-done')) skipNow();
+  });
+})();
+</script>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
