@@ -11,7 +11,7 @@
 <meta property="og:description" content="Family owned and operated, full-service landscape installation and grounds care for homes and commercial properties in Springfield, Missouri and surrounding communities.">
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="images/hero-truck.webp">
-<script>document.documentElement.className += ' js';(function(){try{var q=location.search;var force=/[?&](t=|intro=1\b)/.test(q);if(!force&&(window.matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('bslIntroPlayed')))document.documentElement.classList.add('intro-off');}catch(e){}})();</script>
+<script>document.documentElement.className += ' js';(function(){try{var q=location.search;var force=/[?&](t=|intro=1\b)/.test(q);var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var played=false;try{played=sessionStorage.getItem('bslIntroPlayed')==='1';}catch(e){}if(!force&&(reduce||played))document.documentElement.classList.add('bsl-intro-off');else document.documentElement.classList.add('bsl-intro-on');}catch(e){}})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -330,73 +330,38 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 }
 
 
-/* intro: leaf-blower (v5) */
-html.intro-off .intro, html.intro-done .intro{display:none!important}
-.intro{position:fixed;inset:0;z-index:200;overflow:hidden;pointer-events:auto}
-.intro-scrim{position:absolute;inset:0;background:var(--soft)}
-.intro-skip{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--white);color:var(--navy);font:600 15px/1 var(--font);letter-spacing:.01em;box-shadow:0 6px 24px rgba(3,33,65,.18);cursor:pointer}
-.intro-skip:hover{background:var(--navy);color:var(--white)}
-.intro-skip:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.intro-rig{position:absolute;left:0;top:0;width:min(42vw,380px);height:auto;overflow:visible;transform-origin:52% 92%;pointer-events:none}
-.intro-leaf{position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;transform-origin:50% 60%;overflow:visible;pointer-events:none}
-@media (max-width:767px){
-  .intro-rig{width:min(70vw,260px)}
-  .intro-leaf{width:56px;height:56px;margin:-28px 0 0 -28px}
-}
-@media (prefers-reduced-motion:reduce){
-  .intro{display:none!important}
-}
+/* intro v6 — The Gust (Claude) */
+html.bsl-intro-on{background:#F5F7FA}
+html.bsl-intro-off #bsl-intro{display:none!important}
+#bsl-intro{position:fixed;inset:0;z-index:200;overflow:hidden;pointer-events:none;contain:strict;
+    --f:30vw;font-family:var(--font)}
+  #bsl-intro .bsl-panel{position:absolute;top:0;left:0;height:100%;width:calc(100% + var(--f));pointer-events:auto;
+    will-change:transform;transform:translate3d(calc(-1 * var(--f)),0,0);
+    background:
+      radial-gradient(110% 65% at 50% -12%,rgba(0,54,158,.10) 0%,rgba(0,54,158,0) 62%),
+      radial-gradient(90% 45% at 50% 112%,rgba(53,153,48,.09) 0%,rgba(53,153,48,0) 70%),
+      linear-gradient(180deg,#FBFCFE 0%,#F5F7FA 58%,#EFF3F7 100%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--f));
+            mask-image:linear-gradient(90deg,transparent 0,#000 var(--f))}
+  #bsl-intro .bsl-mark{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:16px;
+    opacity:0;will-change:transform,opacity;transform:translate3d(-50%,-50%,0)}
+  #bsl-intro .bsl-shield{width:clamp(52px,7vw,68px);height:auto;filter:drop-shadow(0 10px 18px rgba(3,33,65,.16))}
+  #bsl-intro .bsl-word{display:flex;flex-direction:column;align-items:center;line-height:1;white-space:nowrap}
+  #bsl-intro .bsl-w1{color:#032141;font-weight:800;letter-spacing:.06em;font-size:clamp(26px,4.2vw,44px)}
+  #bsl-intro .bsl-w2{margin-top:10px;color:#359930;font-weight:600;letter-spacing:.32em;font-size:clamp(10px,1.25vw,13px);padding-left:.32em}
+  #bsl-intro .bsl-leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #bsl-intro .bsl-skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+    pointer-events:auto;cursor:pointer;font:500 12px/1 inherit;font-family:inherit;letter-spacing:.04em;color:#032141;
+    padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid rgba(3,33,65,.12);background:rgba(255,255,255,.72);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(3,33,65,.08);
+    opacity:0;animation:bslSkipIn .4s ease .35s forwards;transition:background .2s,box-shadow .2s}
+  #bsl-intro .bsl-skip:hover{background:#fff;box-shadow:0 6px 18px rgba(3,33,65,.12)}
+  #bsl-intro .bsl-skip:focus-visible{outline:2px solid #00369E;outline-offset:2px}
+  @keyframes bslSkipIn{to{opacity:1}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<noscript><style>.intro{display:none!important}</style></noscript>
-<div class="intro" id="intro" role="presentation">
-  <div class="intro-scrim"></div>
-  <div id="intro-leaves"></div>
-  <svg class="intro-rig" id="intro-rig" viewBox="0 0 420 280" aria-hidden="true" focusable="false">
-    <ellipse cx="220" cy="262" rx="110" ry="9" fill="#032141" opacity=".13"/>
-    <path fill="#032141" d="M168 236 L152 236 C146 236 144 242 150 246 L176 246 C182 246 182 238 176 236 Z"/>
-    <path fill="#032141" d="M178 150 C172 188 166 216 160 236 L186 236 C192 216 200 186 206 150 Z"/>
-    <path fill="#032141" d="M236 234 L224 236 C218 238 218 246 226 248 L258 246 C266 245 266 236 258 234 Z"/>
-    <path fill="#032141" d="M196 150 C212 188 226 216 236 236 L260 234 C248 212 232 182 218 150 Z"/>
-    <path fill="#032141" d="M168 78 C176 74 214 74 230 80 C238 84 242 96 242 112 L240 154 L166 154 C156 154 154 146 156 128 L158 96 C160 84 162 78 168 78 Z"/>
-    <path fill="#032141" d="M196 76 L228 80 L226 96 L198 92 Z"/>
-    <rect x="208" y="62" width="16" height="16" rx="4" fill="#032141"/>
-    <circle cx="220" cy="50" r="18" fill="#032141"/>
-    <path fill="#032141" d="M204 46 C206 32 218 26 234 30 C242 33 244 42 242 48 L204 48 Z"/>
-    <path fill="#032141" d="M232 46 L256 50 L254 55 L228 50 Z"/>
-    <rect x="216" y="34" width="12" height="4" rx="1.2" fill="#359930"/>
-    <rect x="122" y="84" width="52" height="80" rx="16" fill="#00369E"/>
-    <rect x="122" y="118" width="52" height="10" fill="#359930"/>
-    <rect x="136" y="74" width="24" height="14" rx="5" fill="#032141"/>
-    <rect x="128" y="92" width="7" height="22" rx="3.5" fill="#FFFFFF" opacity=".2"/>
-    <path fill="#032141" d="M174 96 L198 90 L202 106 L176 114 Z"/>
-    <path fill="#032141" d="M174 130 L182 154 L168 154 L164 132 Z"/>
-    <path d="M172 140 C198 152 208 170 214 192 C222 216 258 222 312 206" fill="none" stroke="#032141" stroke-width="15" stroke-linecap="round"/>
-    <path d="M172 140 C198 152 208 170 214 192 C222 216 258 222 312 206" fill="none" stroke="#00369E" stroke-width="5.5" stroke-linecap="round"/>
-    <g transform="translate(310,206) rotate(-14)">
-      <rect x="-16" y="-13" width="24" height="26" rx="4" fill="#00369E"/>
-      <path fill="#032141" d="M6 -15 L48 -22 L54 0 L48 22 L6 15 Z"/>
-      <path fill="#359930" d="M10 -7 L26 -10 L26 10 L10 7 Z"/>
-    </g>
-    <path fill="#032141" d="M172 96 C156 118 146 140 142 162 L160 164 C164 144 172 124 188 104 Z"/>
-    <path fill="#032141" d="M226 98 C244 126 266 156 290 178 L274 190 C250 168 230 138 214 110 Z"/>
-    <g id="intro-air" fill="none" stroke="#032141" stroke-linecap="round" opacity="0">
-      <path d="M364 186 C400 178 440 172 490 166" stroke-width="2.2"/>
-      <path d="M366 204 C408 204 452 206 502 210" stroke-width="1.8"/>
-      <path d="M362 176 C402 164 448 152 506 144" stroke-width="1.5"/>
-      <path d="M368 216 C410 224 456 234 500 246" stroke-width="1.4"/>
-      <path d="M400 190 L416 187" stroke-width="2"/>
-      <path d="M400 210 L418 212" stroke-width="1.6"/>
-      <path d="M438 174 L456 169" stroke-width="1.6"/>
-      <path d="M438 222 L456 227" stroke-width="1.4"/>
-    </g>
-  </svg>
-  <button type="button" class="intro-skip" id="introSkip">Skip</button>
-</div>
-
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.2l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6L12 17.6 6.2 21l1.6-6.6L2.7 10l6.7-.6z"/></symbol>
@@ -419,6 +384,306 @@ html.intro-off .intro, html.intro-done .intro{display:none!important}
   </defs>
 </svg>
 
+
+<noscript><style>#bsl-intro{display:none!important}</style></noscript>
+<div id="bsl-intro" aria-hidden="true">
+  <div class="bsl-panel"></div>
+  <div class="bsl-mark">
+    <!-- Real nav shield (logo-full-s), cropped to the mark -->
+    <svg class="bsl-shield" width="64" height="72" viewBox="30 24 270 306" role="img" aria-label="Blue Sky Lawn &amp; Landscape">
+      <use href="#logo-full-s" width="1024" height="344"/>
+    </svg>
+    <div class="bsl-word">
+      <span class="bsl-w1">BLUE SKY</span>
+      <span class="bsl-w2">LAWN &amp; LANDSCAPE</span>
+    </div>
+  </div>
+  <canvas class="bsl-leaves"></canvas>
+  <button type="button" class="bsl-skip" aria-hidden="false" aria-label="Skip intro">Skip</button>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('bsl-intro');
+  if (!root) return;
+
+  /* ---------- gatekeeping ---------- */
+  var qs = new URLSearchParams(location.search);
+  var tp = qs.get('t');
+  var freezeT = (tp !== null && tp !== '' && !isNaN(+tp)) ? Math.max(0, +tp) : null;
+  var force = qs.get('intro') === '1' || freezeT !== null;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var played = false;
+  try { played = sessionStorage.getItem('bslIntroPlayed') === '1'; } catch (e) {}
+  if ((reduce && freezeT === null) || (played && !force) || (document.hidden && freezeT === null)) { root.remove(); try { document.documentElement.classList.remove('bsl-intro-on'); document.documentElement.classList.add('bsl-intro-off'); } catch (e) {} return; }
+  if (freezeT === null) { try { sessionStorage.setItem('bslIntroPlayed', '1'); } catch (e) {} }
+
+  /* ---------- timeline (seconds) ---------- */
+  var T_GUST0 = 0.62, T_GUST1 = 2.42, T_FADE0 = 2.38, T_END = 3.0, T_HARD = 3.45, DT = 1 / 120;
+
+  var panel = root.querySelector('.bsl-panel'),
+      mark = root.querySelector('.bsl-mark'),
+      canvas = root.querySelector('.bsl-leaves'),
+      skip = root.querySelector('.bsl-skip'),
+      ctx = canvas.getContext('2d');
+
+  /* ---------- utils ---------- */
+  var seed = 1337;
+  function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function sstep(a, b, v) { var k = clamp((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }
+  function easeInOutSine(p) { return 0.5 - 0.5 * Math.cos(Math.PI * p); }
+  function easeOutCubic(p) { return 1 - Math.pow(1 - p, 3); }
+
+  /* ---------- viewport ---------- */
+  var dpr, W, H, F, S;
+  function measure() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    F = Math.max(160, W * 0.28);
+    S = clamp(Math.sqrt(W * H) / 1100, 0.72, 1.25);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    root.style.setProperty('--f', F + 'px');
+  }
+  measure();
+
+  /* ---------- leaf sprites (procedural, pre-rendered once) ---------- */
+  var P = 128, L = P * 0.40;
+  var PALETTE = [ // [light, dark] — autumn range plus two brand-adjacent greens
+    ['#D9622B', '#9A3412'], ['#E89A2C', '#B45309'], ['#E6B54A', '#A8741A'],
+    ['#B3262A', '#6B1416'], ['#8A5A2B', '#553415'], ['#C9772E', '#7C2D12'],
+    ['#7E9A3A', '#4F6B1F'], ['#4FA33A', '#2B7A27']
+  ];
+  var WEIGHTS = [16, 16, 12, 12, 9, 12, 6, 5];
+  var SHAPES = ['maple', 'oak', 'elm', 'lance', 'maple', 'elm'];
+
+  function leafPath(c, shape) {
+    var n = 180, pts = [];
+    for (var i = 0; i <= n; i++) {
+      var th = (i / n) * Math.PI * 2, x, y, r;
+      if (shape === 'maple') {
+        var lobe = Math.pow(Math.abs(Math.cos(2.5 * th)), 2.6);
+        r = L * (0.42 + 0.56 * lobe) + L * 0.035 * Math.sin(34 * th) * lobe;
+        x = r * Math.sin(th); y = -r * Math.cos(th) + L * 0.12;
+      } else {
+        var a = shape === 'oak' ? 0.46 : shape === 'elm' ? 0.52 : 0.2, b = 1;
+        x = a * Math.sin(th) * (1 - 0.32 * Math.cos(th));
+        y = -b * Math.cos(th);
+        var m = 1;
+        if (shape === 'oak') { var side = sstep(0.25, 0.6, th) * (1 - sstep(Math.PI * 2 - 0.6, Math.PI * 2 - 0.25, th)) * (1 - sstep(Math.PI - 0.6, Math.PI - 0.2, th) * sstep(Math.PI + 0.6, Math.PI + 0.2, th));
+          m = 1 + 0.17 * Math.cos(14 * th) * side; }
+        if (shape === 'elm') m = 1 + 0.03 * Math.sin(64 * th) * (1 - Math.pow(Math.cos(th / 2), 40));
+        x *= L * m; y *= L * (shape === 'oak' ? m * 0.98 : 1);
+        x *= (1 - 0.35 * Math.pow(Math.max(0, Math.cos(th)), 3)); // pointed tip
+      }
+      pts.push(x, y);
+    }
+    c.beginPath(); c.moveTo(pts[0], pts[1]);
+    for (var j = 2; j < pts.length; j += 2) c.lineTo(pts[j], pts[j + 1]);
+    c.closePath();
+  }
+
+  function mkCanvas() { var cv = document.createElement('canvas'); cv.width = cv.height = P; return cv; }
+
+  function makeLeaf(shape, col, back) {
+    var cv = mkCanvas(), c = cv.getContext('2d');
+    c.translate(P / 2, P / 2);
+    var bottom = shape === 'maple' ? L * 0.55 : L;
+    // stem
+    c.strokeStyle = col[1]; c.lineWidth = 2.2; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(0, bottom * 0.9); c.quadraticCurveTo(2, bottom + L * 0.2, -1, bottom + L * 0.32); c.stroke();
+    // body
+    leafPath(c, shape);
+    var g = c.createLinearGradient(-L * 0.6, -L, L * 0.6, L);
+    g.addColorStop(0, back ? col[0] : col[0]); g.addColorStop(1, col[1]);
+    c.fillStyle = g; c.fill();
+    c.save(); c.clip();
+    if (back) { c.fillStyle = 'rgba(245,235,215,.28)'; c.fillRect(-P, -P, P * 2, P * 2); }
+    // soft highlight
+    var hg = c.createRadialGradient(-L * 0.25, -L * 0.35, 0, -L * 0.25, -L * 0.35, L * 1.1);
+    hg.addColorStop(0, back ? 'rgba(255,255,255,.10)' : 'rgba(255,240,200,.28)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = hg; c.fillRect(-P, -P, P * 2, P * 2);
+    // age spots
+    for (var s = 0; s < 3; s++) {
+      var sx = (rnd() - 0.5) * L * 0.6, sy = (rnd() - 0.5) * L * 1.2, sr = L * (0.08 + rnd() * 0.16);
+      var sg = c.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      sg.addColorStop(0, 'rgba(60,25,10,.22)'); sg.addColorStop(1, 'rgba(60,25,10,0)');
+      c.fillStyle = sg; c.fillRect(sx - sr, sy - sr, sr * 2, sr * 2);
+    }
+    // veins
+    c.strokeStyle = back ? 'rgba(255,248,230,.55)' : 'rgba(255,236,200,.38)';
+    c.lineWidth = 1.3;
+    if (shape === 'maple') {
+      var base = L * 0.5, ang = [0, 0.8, -0.8, 1.6, -1.6];
+      for (var v = 0; v < ang.length; v++) { c.beginPath(); c.moveTo(0, base);
+        c.lineTo(Math.sin(ang[v]) * L * 0.95, base - Math.cos(ang[v]) * L * 0.95 - L * 0.12); c.stroke(); }
+    } else {
+      c.beginPath(); c.moveTo(0, L); c.quadraticCurveTo(L * 0.04, 0, 0, -L * 0.92); c.stroke();
+      c.lineWidth = 0.9;
+      for (var k = 0; k < 6; k++) { var yy = L * (0.7 - k * 0.27), w = L * (shape === 'lance' ? 0.18 : 0.42);
+        c.beginPath(); c.moveTo(0, yy); c.quadraticCurveTo(w * 0.5, yy - L * 0.08, w, yy - L * 0.24); c.stroke();
+        c.beginPath(); c.moveTo(0, yy); c.quadraticCurveTo(-w * 0.5, yy - L * 0.08, -w, yy - L * 0.24); c.stroke(); }
+    }
+    c.restore();
+    // edge definition
+    leafPath(c, shape); c.strokeStyle = 'rgba(50,20,5,.28)'; c.lineWidth = 1; c.stroke();
+    return cv;
+  }
+
+  function makeShadow(shape) {
+    var cv = mkCanvas(), c = cv.getContext('2d');
+    c.translate(P / 2 - 1000, P / 2);
+    c.shadowColor = 'rgba(3,33,65,1)'; c.shadowBlur = P * 0.06; c.shadowOffsetX = 1000;
+    leafPath(c, shape); c.fillStyle = '#000'; c.fill();
+    return cv;
+  }
+
+  var sprites = [], shadows = {};
+  SHAPES.forEach(function (sh) { if (!shadows[sh]) shadows[sh] = makeShadow(sh); });
+  for (var si = 0; si < SHAPES.length; si++) for (var ci = 0; ci < PALETTE.length; ci++)
+    sprites.push({ front: makeLeaf(SHAPES[si], PALETTE[ci], false), back: makeLeaf(SHAPES[si], PALETTE[ci], true),
+                   shadow: shadows[SHAPES[si]], ci: ci });
+  function pickSprite() {
+    var tot = 0, i; for (i = 0; i < WEIGHTS.length; i++) tot += WEIGHTS[i];
+    var r = rnd() * tot, ci = 0; for (i = 0; i < WEIGHTS.length; i++) { r -= WEIGHTS[i]; if (r <= 0) { ci = i; break; } }
+    return sprites[Math.floor(rnd() * SHAPES.length) * PALETTE.length + ci];
+  }
+
+  /* ---------- leaves ---------- */
+  var leaves = [];
+  function spawn(carried) {
+    var z = Math.pow(rnd(), 1.25);
+    return {
+      x: carried ? -40 - rnd() * W * 0.75 : rnd() * W * 1.04,
+      y: carried ? H * (0.05 + rnd() * 0.85) : -H * 0.08 + rnd() * H * 1.05,
+      vx: 0, vy: 0, z: z, size: (19 + 46 * Math.pow(z, 1.3)) * S,
+      rot: rnd() * 6.283, vr: (rnd() - 0.5) * 1.6, spin: (rnd() < 0.5 ? -1 : 1) * (4 + rnd() * 7),
+      fl: rnd() * 6.283, vf: 1.4 + rnd() * 2.6, sw: rnd() * 6.283, k: rnd(), spr: pickSprite()
+    };
+  }
+  var N = clamp(Math.round(W * H / 16000), 34, 110); if (W < 600) N = Math.min(N, 60); var NC = Math.round(N * 0.5), i;
+  for (i = 0; i < N; i++) leaves.push(spawn(false));
+  for (i = 0; i < NC; i++) leaves.push(spawn(true));
+  leaves.sort(function (a, b) { return a.z - b.z; });
+
+  var streaks = [];
+  for (i = 0; i < 12; i++) streaks.push({ y: H * (0.06 + rnd() * 0.88), t0: T_GUST0 + 0.1 + rnd() * 1.35,
+    len: W * (0.16 + rnd() * 0.3), spd: W * (1.2 + rnd() * 0.9), th: 0.8 + rnd() * 1.3, amp: (rnd() - 0.5) * 36 * S });
+
+  function panelX(t) { return -F + easeInOutSine(clamp((t - T_GUST0) / (T_GUST1 - T_GUST0), 0, 1)) * (W + F); }
+  function front(t) { return panelX(t) + F * 0.6; }
+
+  /* ---------- physics (fixed step, deterministic) ---------- */
+  function step(t, dt) {
+    var gx = front(t), gs = sstep(T_GUST0, T_GUST0 + 0.25, t);
+    for (var n = 0; n < leaves.length; n++) {
+      var l = leaves[n], dk = 0.55 + 0.9 * l.z;
+      var fall = (24 + 34 * l.z) * S, amb = 10 * S + Math.sin(t * 1.3 + l.sw) * 20 * S * dk;
+      var g = gs > 0 ? sstep(-0.12 * W, 0.06 * W, gx - l.x) * gs : 0;
+      var turb = Math.sin(l.x * 0.006 + t * 4.1 + l.k * 6) + 0.6 * Math.sin(l.y * 0.009 - t * 3.3 + l.k * 3);
+      var tvx = lerp(amb, W * (0.85 + 0.75 * l.z) * (1 + 0.18 * turb), g);
+      var tvy = lerp(fall, -H * 0.16 * (0.4 + 0.6 * Math.sin(l.k * 9)) + turb * H * 0.13, g);
+      var kr = lerp(2.2, 5.2, g);
+      l.vx += (tvx - l.vx) * Math.min(1, kr * dt);
+      l.vy += (tvy - l.vy) * Math.min(1, kr * 0.8 * dt);
+      l.x += l.vx * dt; l.y += l.vy * dt;
+      var tvr = Math.sin(t * 1.7 + l.sw) * 0.9 + g * l.spin * (0.7 + 0.3 * turb);
+      l.vr += (tvr - l.vr) * Math.min(1, 3 * dt); l.rot += l.vr * dt;
+      l.fl += l.vf * (1 + 3.2 * g) * dt;
+    }
+  }
+  var simT = 0;
+  function advance(t) { while (simT + DT <= t) { step(simT, DT); simT += DT; } }
+
+  /* ---------- render ---------- */
+  function drawSprite(img, x, y, rot, sx, k, alpha) {
+    var c = Math.cos(rot), s = Math.sin(rot);
+    ctx.globalAlpha = alpha;
+    ctx.setTransform(c * sx * k * dpr, s * sx * k * dpr, -s * k * dpr, c * k * dpr, x * dpr, y * dpr);
+    ctx.drawImage(img, -P / 2, -P / 2);
+  }
+
+  function render(t) {
+    // DOM layers (transform/opacity only)
+    panel.style.transform = 'translate3d(' + panelX(t).toFixed(2) + 'px,0,0)';
+    var pin = easeOutCubic(clamp(t / 0.55, 0, 1)), q = sstep(0.98, 1.42, t);
+    mark.style.opacity = (pin * (1 - q)).toFixed(3);
+    mark.style.transform = 'translate3d(calc(-50% + ' + (q * q * W * 0.24).toFixed(1) + 'px),calc(-50% + ' +
+      ((1 - pin) * 10 - q * 12).toFixed(1) + 'px),0) scale(' + (0.97 + 0.03 * pin).toFixed(4) + ') skewX(' + (-9 * q).toFixed(2) + 'deg)';
+
+    // canvas
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var A = sstep(0, 0.22, t) * (1 - sstep(T_FADE0, T_END - 0.06, t));
+    if (A <= 0) return;
+
+    // air streaks — barely-there pressure lines riding the gust
+    var gx0;
+    for (var n = 0; n < streaks.length; n++) {
+      var st = streaks[n], age = t - st.t0;
+      if (age < 0 || age > 0.7) continue;
+      gx0 = front(st.t0) - W * 0.1;
+      var head = gx0 + age * st.spd, tail = head - st.len, a = 0.11 * Math.sin(Math.PI * age / 0.7) * A;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var gr = ctx.createLinearGradient(tail, 0, head, 0);
+      gr.addColorStop(0, 'rgba(0,54,158,0)'); gr.addColorStop(0.75, 'rgba(0,54,158,' + a.toFixed(3) + ')'); gr.addColorStop(1, 'rgba(0,54,158,0)');
+      ctx.strokeStyle = gr; ctx.lineWidth = st.th; ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.moveTo(tail, st.y + st.amp); ctx.quadraticCurveTo((tail + head) / 2, st.y - st.amp, head, st.y + st.amp * 0.3); ctx.stroke();
+    }
+
+    for (var m = 0; m < leaves.length; m++) {
+      var l = leaves[m], pad = l.size;
+      if (l.x < -pad * 2 || l.x > W + pad * 2 || l.y < -pad * 2 || l.y > H + pad * 2) continue;
+      var cf = Math.cos(l.fl), sx = (cf < 0 ? -1 : 1) * Math.max(0.14, Math.abs(cf));
+      var img = cf >= 0 ? l.spr.front : l.spr.back, k = l.size / (P * 0.8);
+      var base = A * (0.5 + 0.5 * l.z);
+      if (l.z > 0.5) { // soft contact shadow for near leaves
+        var off = 6 + 14 * l.z;
+        drawSprite(l.spr.shadow, l.x + off * 0.6 * S, l.y + off * S, l.rot, sx, k * 1.04, base * 0.16 * l.z);
+      }
+      var sp = Math.sqrt(l.vx * l.vx + l.vy * l.vy);
+      if (sp > 260 * S) { // motion blur via velocity-aligned ghost samples
+        var gn = l.z > 0.55 ? 4 : 3, bl = clamp((sp - 260 * S) / (900 * S), 0, 1);
+        var gs = Math.min(0.0045, l.size * 0.22 / sp); // ghost spacing (s), capped to a fraction of leaf size
+        for (var j = gn; j >= 1; j--)
+          drawSprite(img, l.x - l.vx * j * gs, l.y - l.vy * j * gs, l.rot - l.vr * j * gs, sx, k, base * bl * 0.38 * (1 - j / (gn + 1)));
+      }
+      drawSprite(img, l.x, l.y, l.rot, sx, k, base);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- lifecycle ---------- */
+  var raf = 0, done = false, start = null, hard;
+  function onKey(e) { if (e.key === 'Escape' || e.key === 'Esc') finish(true); }
+  function onResize() { measure(); if (freezeT !== null) { render(freezeT); } }
+  function finish(fade) {
+    if (done) return; done = true;
+    cancelAnimationFrame(raf); clearTimeout(hard);
+    window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize);
+    try { document.documentElement.classList.remove('bsl-intro-on'); } catch (e) {}
+    if (fade) { root.style.transition = 'opacity .28s ease'; root.style.opacity = '0'; setTimeout(function () { root.remove(); }, 300); }
+    else root.remove();
+  }
+  skip.addEventListener('click', function () { finish(true); });
+  window.addEventListener('keydown', onKey);
+  window.addEventListener('resize', onResize);
+
+  if (freezeT !== null) { advance(freezeT); render(freezeT); if (freezeT >= T_END) finish(false); return; }
+
+  render(0);
+  hard = setTimeout(function () { finish(true); }, T_HARD * 1000); // never blocks > 3.5s
+  function frame(now) {
+    if (start === null) start = now;
+    var t = (now - start) / 1000;
+    if (t >= T_END) { finish(false); return; }
+    advance(t); render(t);
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+})()
+</script>
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="#top" aria-label="Blue Sky Lawn &amp; Landscape, home">
@@ -743,245 +1008,6 @@ html.intro-off .intro, html.intro-done .intro{display:none!important}
 
 <div class="preview-pill">Design preview</div>
 
-<script>
-(function(){
-  var EASE = { enter:[0.16,1,0.3,1], move:[0.76,0,0.24,1], exit:[0.7,0,0.84,0] };
-  var DURATION = 3.2;
-  var KEY = 'bslIntroPlayed';
-  var N = 36;
-  var COLORS = ['#032141','#1E5A1C','#359930','#5C6B32','#7A5A2C','#8B4A2A','#C4A35A','#4A5C3A'];
-  var LEAF_D = [
-    'M0-17l4 10 11.5-4.2-7.2 9.2 11.2 5-11.2 3.2 4.4 11.2L0 8.2-12.7 17.2l4.4-11.2-11.2-3.2 11.2-5-7.2-9.2L-4-7z',
-    'M0-19C8-12 12-2 9 9L0 20-9 9C-12-2-8-12 0-19z',
-    'M0-17C5-10 6.5-2 5 8L0 18-5 8C-6.5-2-5-10 0-17z'
-  ];
-
-  var root = document.getElementById('intro');
-  if (!root) return;
-
-  var params = new URLSearchParams(location.search);
-  var freeze = params.has('t');
-  var force = freeze || params.get('intro') === '1';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function markPlayed(){
-    if (freeze) return;
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-  }
-  function hideIntro(){
-    document.documentElement.classList.add('intro-done');
-    root.setAttribute('aria-hidden','true');
-  }
-
-  if (reduce && !freeze){
-    markPlayed();
-    hideIntro();
-    return;
-  }
-  if (!force){
-    try { if (sessionStorage.getItem(KEY)){ hideIntro(); return; } } catch (e) {}
-  }
-
-  function bez(c, x){
-    if (x <= 0) return 0;
-    if (x >= 1) return 1;
-    var x1=c[0], y1=c[1], x2=c[2], y2=c[3];
-    var t = x;
-    for (var i=0;i<8;i++){
-      var u=1-t;
-      var cx=3*u*u*t*x1 + 3*u*t*t*x2 + t*t*t;
-      var dx=3*u*u*x1 + 6*u*t*(x2-x1) + 3*t*t*(1-x2);
-      if (Math.abs(dx) < 1e-6) break;
-      t = Math.max(0, Math.min(1, t - (cx-x)/dx));
-    }
-    var u=1-t;
-    return 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t;
-  }
-  function rng32(a){
-    return function(){
-      a |= 0; a = a + 0x6D2B79F5 | 0;
-      var t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  function clamp(n,a,b){ return n<a?a:n>b?b:n; }
-  function seg(t, a, b){ return clamp((t-a)/(b-a), 0, 1); }
-
-  var scrim = root.querySelector('.intro-scrim');
-  var skip = document.getElementById('introSkip');
-  var rig = document.getElementById('intro-rig');
-  var air = document.getElementById('intro-air');
-  var host = document.getElementById('intro-leaves');
-  var W = 0, H = 0, rigW = 0, rigH = 0, leaves = [];
-  var finished = false;
-
-  function measure(){
-    W = root.clientWidth; H = root.clientHeight;
-    rigW = rig.getBoundingClientRect().width;
-    rigH = rig.getBoundingClientRect().height;
-  }
-
-  function buildLeaves(){
-    host.textContent = '';
-    leaves = [];
-    var rng = rng32(0xB1E5);
-    for (var i=0;i<N;i++){
-      var col = i % 6, row = Math.floor(i / 6);
-      var sx = ((col + 0.5)/6 + (rng()-0.5)*0.10) * W;
-      var sy = ((row + 0.5)/6 + (rng()-0.5)*0.10) * H;
-      sx = clamp(sx, W*0.04, W*0.96);
-      sy = clamp(sy, H*0.06, H*0.94);
-      var type = i % 3;
-      var el = document.createElementNS('http://www.w3.org/2000/svg','svg');
-      el.setAttribute('class','intro-leaf');
-      el.setAttribute('viewBox','-20 -22 40 44');
-      el.setAttribute('aria-hidden','true');
-      var p = document.createElementNS('http://www.w3.org/2000/svg','path');
-      p.setAttribute('d', LEAF_D[type]);
-      p.setAttribute('fill', COLORS[i % COLORS.length]);
-      if (type === 0){
-        var stem = document.createElementNS('http://www.w3.org/2000/svg','path');
-        stem.setAttribute('d','M0 2v17');
-        stem.setAttribute('fill','none');
-        stem.setAttribute('stroke', COLORS[i % COLORS.length]);
-        stem.setAttribute('stroke-width','1.6');
-        stem.setAttribute('stroke-linecap','round');
-        el.appendChild(p); el.appendChild(stem);
-      } else el.appendChild(p);
-      host.appendChild(el);
-      leaves.push({
-        el: el,
-        x: sx, y: sy,
-        scale: 0.95 + rng()*1.15,
-        rot0: (rng()-0.5)*70,
-        spin: (140 + rng()*260) * (rng() < 0.5 ? -1 : 1),
-        lift: -(0.08 + rng()*0.28) * H,
-        driftY: (rng()-0.35)*0.18*H,
-        fly: 0.90 + rng()*0.40,
-        delayJ: rng()*0.08
-      });
-    }
-  }
-
-  /* Feet x, as a 0-1 fraction of the viewport, then in px. */
-  function feetX(t){
-    var x;
-    if (t < 0.18) x = -0.16;
-    else if (t < 0.85) x = -0.16 + (0.22+0.16)*bez(EASE.enter, seg(t,0.18,0.85));
-    else if (t < 2.30) x = 0.22 + (0.70-0.22)*bez(EASE.move, seg(t,0.85,2.30));
-    else x = 0.70 + (1.22-0.70)*bez(EASE.exit, seg(t,2.30,3.15));
-    return x * W;
-  }
-  function airFront(t){
-    return feetX(t) + rigW * 0.42;
-  }
-  function tWhenFront(x){
-    var lo=0, hi=DURATION;
-    for (var i=0;i<18;i++){
-      var mid=(lo+hi)/2;
-      if (airFront(mid) < x) lo=mid; else hi=mid;
-    }
-    return hi;
-  }
-  function airOpacity(t){
-    if (t < 0.40) return 0;
-    if (t < 0.62) return bez(EASE.enter, seg(t,0.40,0.62));
-    if (t < 2.25) return 1;
-    if (t < 2.70) return 1 - bez(EASE.exit, seg(t,2.25,2.70));
-    return 0;
-  }
-  function scrimOpacity(t){
-    if (t < 1.40) return 1;
-    if (t < 2.35) return 1 - bez(EASE.move, seg(t,1.40,2.35));
-    return 0;
-  }
-  function skipOpacity(t){
-    if (t < 1.90) return 1;
-    if (t < 2.45) return 1 - bez(EASE.move, seg(t,1.90,2.45));
-    return 0;
-  }
-
-  function renderAt(t){
-    t = Math.max(0, t);
-    if (!W) measure();
-    var fx = feetX(t);
-    var fy = H * 0.60;
-    var front = airFront(t);
-    rig.style.transform = 'translate3d('+(fx - rigW*0.52)+'px,'+(fy - rigH*0.92)+'px,0)';
-    var ro = (t < 1.85) ? 1 : (t < 2.45 ? 1 - bez(EASE.move, seg(t,1.85,2.45)) : 0);
-    rig.style.opacity = String(ro);
-    air.style.opacity = String(airOpacity(t) * ro);
-    var so = scrimOpacity(t);
-    scrim.style.opacity = String(so);
-    skip.style.opacity = String(skipOpacity(t));
-    skip.style.pointerEvents = skipOpacity(t) > 0.2 ? 'auto' : 'none';
-
-    for (var i=0;i<leaves.length;i++){
-      var L = leaves[i];
-      var tTrig = tWhenFront(L.x - 24) + L.delayJ;
-      var p = bez(EASE.enter, clamp((t - tTrig) / L.fly, 0, 1));
-      var x = L.x + p * (W * 1.05);
-      var y = L.y + L.lift * Math.sin(p * Math.PI) + L.driftY * p;
-      var r = L.rot0 + L.spin * p;
-      var o = p > 0.86 ? 1 - (p-0.86)/0.14 : 1;
-      if (t >= DURATION) o = 0;
-      L.el.style.opacity = String(clamp(o,0,1));
-      L.el.style.transform = 'translate3d('+x+'px,'+y+'px,0) rotate('+r+'deg) scale('+L.scale+')';
-    }
-
-    if (!freeze && t >= DURATION && !finished){
-      finished = true;
-      markPlayed();
-      hideIntro();
-    }
-    if (freeze && t >= DURATION){
-      /* end frame: overlay gone so the settled page is visible */
-      hideIntro();
-    }
-  }
-
-  window.renderAt = renderAt;
-
-  measure();
-  buildLeaves();
-  window.addEventListener('resize', function(){
-    measure();
-    buildLeaves();
-    if (freeze) renderAt(parseFloat(params.get('t')) || 0);
-  });
-
-  if (freeze){
-    var t0 = parseFloat(params.get('t'));
-    if (isNaN(t0)) t0 = 0;
-    renderAt(t0);
-    if (document.getAnimations) document.getAnimations().forEach(function(a){ a.pause(); a.currentTime = t0*1000; });
-    return;
-  }
-
-  renderAt(0);
-  var start = performance.now();
-  function frame(now){
-    if (finished) return;
-    var t = (now - start) / 1000;
-    if (t > DURATION) t = DURATION;
-    renderAt(t);
-    if (t < DURATION) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-
-  function skipNow(){
-    if (finished) return;
-    finished = true;
-    markPlayed();
-    hideIntro();
-  }
-  skip.addEventListener('click', skipNow);
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !document.documentElement.classList.contains('intro-done')) skipNow();
-  });
-})();
-</script>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
